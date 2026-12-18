@@ -11,20 +11,20 @@
   <meta property="og:type" content="video.other">
   <meta property="og:description" content="Research project video · 2 min 33 sec">
   <meta property="og:url" content="https://hht0003.github.io/shadow-project/">
-  <meta property="og:image" content="https://hht0003.github.io/shadow-project/cover.png">
+  <meta property="og:image" content="https://hht0003.github.io/shadow-project/shadow-cover.png">
   <meta property="og:image:alt" content="SHADOW project title and team with the red-scarf mascot">
-  <meta property="og:image:width" content="960">
-  <meta property="og:image:height" content="544">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
-  <link rel="preload" href="cover.png" as="image">
+  <link rel="preload" href="shadow-cover.png" as="image">
   <style>
     :root { color-scheme: dark; background: #060b14; }
     body { margin: 0; display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; overflow: hidden; }
-    body::before { content: ""; position: fixed; inset: -10%; background: center / cover url("cover.png"); filter: blur(70px) saturate(1.3); opacity: .32; pointer-events: none; }
+    body::before { content: ""; position: fixed; inset: -10%; background: center / cover url("shadow-cover.png"); filter: blur(70px) saturate(1.3); opacity: .32; pointer-events: none; }
     video {
       --bar: 64px;
-      --width: min(94vw, calc((94vh - var(--bar)) * 30 / 17), 1600px);
+      --width: min(94vw, calc((94vh - var(--bar)) * 30 / 17), 1920px);
       position: relative; display: block;
       width: var(--width); height: calc(var(--width) * 17 / 30 + var(--bar));
       background: #080e18; border-radius: 12px; box-shadow: 0 20px 90px #0008;
@@ -37,7 +37,7 @@
   </style>
 </head>
 <body>
-  <video controls controlslist="nodownload" playsinline preload="metadata" poster="cover.png" src="final_shadow.mp4"
+  <video controls controlslist="nodownload" playsinline preload="metadata" poster="shadow-cover.png" src="final_shadow.mp4"
     aria-label="SHADOW — Steering Generalist Humanoid Control through Terrain and Contact Gradients. Silent project video, 2 minutes 33 seconds.">
     <a href="final_shadow.mp4">Watch the SHADOW project video</a>
   </video>
