@@ -49,6 +49,8 @@ video:fullscreen{width:100%!important;height:100%!important;object-fit:contain!i
 .nav-wrap a:hover,.categories a:hover,footer a:hover{color:var(--accent)}
 .watch{font-weight:680;gap:8px;border-left:1px solid var(--line);padding:4px 0 4px clamp(20px,2.15vw,36px);color:var(--accent)}
 .watch svg{width:.92em}
+.nav-wrap .paper{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.nav-wrap .paper svg{width:.82em;height:.82em}
 .hero{position:relative;isolation:isolate;display:grid;place-items:center;text-align:center;color:white;background:#0a1629;min-height:clamp(558px,69svh,758px);padding:66px 24px 76px;overflow:hidden}
 .backdrop,.backdrop img,.backdrop video,.backdrop::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .backdrop{z-index:-1}
@@ -68,6 +70,10 @@ h1 .wordmark{font-size:clamp(84px,8.35vw,136px);letter-spacing:-.022em;line-heig
 .primary span{border-left:1px solid #142c5052;padding-left:12px;font-size:.88em;font-weight:560;color:#254563;margin-left:3px;line-height:1.15}
 .actions a:hover,#hero-toggle:hover{background:#ffffff30;border-color:white}
 .actions .primary:hover{background:white;color:var(--ink)}
+.resources{display:flex;gap:inherit;justify-content:center;align-items:stretch;white-space:nowrap}
+.code-status{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 17px;border-radius:7px;background:#08172f5c;border:1px solid #ffffff4a;backdrop-filter:blur(9px)}
+.code-status small{font-size:.83em;color:#e1e9f4;font-weight:490;border-left:1px solid #fff6;padding-left:10px;line-height:1.15}
+@media(max-width:1040px){.resources{flex-basis:100%}}
 #hero-toggle{position:absolute;bottom:19px;right:21px;min-height:38px;padding:0 14px;gap:7px;font-size:13px;background:#08182d66;border-color:#ffffff66;font-weight:520;border-radius:6px}
 #hero-toggle svg{width:15px}
 .authors,.abstract{border-bottom:1px solid var(--line)}
@@ -157,7 +163,7 @@ footer a:last-child svg{transform:rotate(180deg)}
   :root{--gutter:5.1vw;--space:44px;scroll-padding-top:18px}
   .nav-wrap{height:60px;gap:10px}
   .nav-wrap .wordmark{font-size:clamp(19px,4.8vw,24px)}
-  .nav-wrap nav{font-size:clamp(13px,3.3vw,16px);gap:clamp(12px,3.7vw,24px)}
+  .nav-wrap nav{font-size:clamp(12px,3.3vw,16px);gap:clamp(10px,2.9vw,22px)}
   .nav-wrap a[href="#abstract"]{display:none}
   .hero{min-height:clamp(480px,66svh,630px);padding:48px var(--gutter) 73px}
   .backdrop::after{background:linear-gradient(180deg,#08172c82,#0a1933a6 52%,#041025b8)}
@@ -169,6 +175,9 @@ footer a:last-child svg{transform:rotate(180deg)}
   .actions{gap:9px;margin-top:25px;font-size:clamp(13px,3.4vw,16px)}
   .actions a{min-height:46px;padding:0 14px;gap:6px;border-radius:6px}
   .actions .terrain-link,.primary span{display:none}
+  .resources .paper{padding-inline:18px}
+  .code-status{border-radius:6px;padding:0 13px;gap:6px}
+  .code-status small{padding-left:7px;font-size:.88em}
   #hero-toggle{font-size:12px;min-height:33px;bottom:13px;right:14px;padding:0 10px;gap:5px}
   #hero-toggle svg{width:12px}
   .authors{padding:27px 0 22px}
@@ -207,9 +216,13 @@ footer a:last-child svg{transform:rotate(180deg)}
   footer .page{padding:27px 0 30px;font-size:14px}
 }
 @media(max-width:370px){
+  .nav-wrap{width:calc(100% - 24px)}
   .actions a{padding:0 10px}
   .actions a:last-of-type svg,.actions a:nth-child(2) svg{display:none}
-  .nav-wrap nav{font-size:12px;gap:10px}
+  .nav-wrap nav{font-size:12px;gap:9px}
+  .nav-wrap .paper svg{display:none}
+  .actions .resources .paper{padding-inline:13px}
+  .actions .resources .paper svg{display:block}
   .partners{gap:11px}
   .partners img,.partners span:nth-child(4) img{height:35px}
   .partners span:first-child img{height:44px}
@@ -354,6 +367,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
   <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9.2 9.2 0 1 1 1.7 7"/></symbol>
+  <symbol id="document" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
 </svg>
 <a class="skip" href="#overview">Skip to full video</a>
 <header>
@@ -361,6 +377,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <a href="#top" class="wordmark" aria-label="SHADOW home">SHADOW</a>
     <nav aria-label="Project">
       <a href="#overview">Overview</a><a href="#abstract">Abstract</a><a href="#demos">Demos</a><a href="#method">Method</a>
+      <a class="paper" href="https://arxiv.org/abs/2612.18505" target="_blank" rel="noopener noreferrer" aria-label="Paper on arXiv (opens in a new tab)">Paper<svg aria-hidden="true"><use href="#external"/></svg></a>
       <a href="#video" class="watch" data-watch><svg><use href="#play"/></svg>Full video</a>
     </nav>
   </div>
@@ -381,6 +398,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <a class="primary" href="#video" data-watch><svg><use href="#play"/></svg>Watch overview<span>2:33</span></a>
         <a href="#demos">Explore demos<svg><use href="#down"/></svg></a>
         <a class="terrain-link" href="#terrains">Compare terrains</a>
+        <div class="resources">
+          <a class="paper" href="https://arxiv.org/abs/2612.18505" target="_blank" rel="noopener noreferrer" aria-label="Paper on arXiv (opens in a new tab)"><svg aria-hidden="true"><use href="#document"/></svg>Paper</a>
+          <span class="code-status"><svg aria-hidden="true"><use href="#code"/></svg>Code <small>Coming soon</small></span>
+        </div>
       </div>
     </div>
     <button id="hero-toggle" hidden><svg><use href="#play"/></svg><span>Play background</span></button>
