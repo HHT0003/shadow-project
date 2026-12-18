@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://hht0003.github.io/shadow-project/">
   <meta property="og:title" content="SHADOW — Steering Generalist Humanoid Control through Terrain and Contact Gradients">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="Watch the full SHADOW video, explore the same motion on six terrains, and see real-world trials on a Unitree G1.">
+  <meta property="og:description" content="Any Motion, Any Terrain. Watch the full SHADOW video and explore real-world trials on a Unitree G1.">
   <meta property="og:url" content="https://hht0003.github.io/shadow-project/">
   <meta property="og:image" content="https://hht0003.github.io/shadow-project/shadow-cover.png?v=opensomething">
   <meta property="og:image:alt" content="SHADOW project title and authors, with the five affiliations including SEER Robotics and Open Something">
@@ -17,16 +17,12 @@
   <meta property="og:image:height" content="670">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCI+CiAgPHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwOTExMWQiLz4KICA8cGF0aCBkPSJNOSAxMCAyMyAxOSAzMCAxNyAzOCAxOSA1MSAxMCA0OCAzMCA1MiAzNSA0MCA0MSAzMCA1MCAyMCA0MSA4IDM1IDEyIDMwWk0xNSAyMCAxOSAzMSAzMCA0MSA0MSAzMSA0NSAyMCAzNiAyNSAzMCAyMyAyNCAyNVoiIGZpbGw9IndoaXRlIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4KICA8cGF0aCBkPSJtMTYgMjcgMTIgNi0zIDItNi0zWm0yOCAwLTEyIDYgMyAyIDYtM1oiIGZpbGw9IiNmZjU2M2UiLz4KPC9zdmc+Cg==">
-  <link rel="preload" href="media/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/googlesans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/notosans.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-@font-face{font-family:Inter;font-weight:100 900;font-style:normal;font-display:swap;src:url("media/Inter-latin.woff2") format("woff2")}
-:root{
-  --ink:#111e30; --soft:#46586b; --accent:#185080; --line:#dbe3ec; --paper:#f4f7fa;
-  --gutter:clamp(24px,6.6vw,120px); --space:clamp(48px,5.2vw,86px);
-  font-family:Inter,Arial,sans-serif; color:var(--ink); background:#fff;
-  -webkit-font-smoothing:antialiased; scroll-behavior:smooth; scroll-padding-top:28px;
-  font-optical-sizing:auto; -webkit-text-size-adjust:100%
-}
+@font-face{font-family:"Google Sans";font-style:normal;font-weight:400;font-display:swap;src:url("media/googlesans.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans";font-style:normal;font-weight:400;font-display:swap;src:url("media/notosans.woff2") format("woff2")}
+:root{--navy:#0a1427;--title:#101e35;--ink:#38465a;--red:#ce2634;--line:#dce2ea;--accent:#254c7c;--width:1344px;font:400 16px/1.5 "Noto Sans",sans-serif;color:var(--ink);background:#fff;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 *,*::before,*::after{box-sizing:border-box}
 body,h1,h2,h3,p,figure{margin:0}
 a{color:inherit;text-decoration:none}
@@ -40,62 +36,55 @@ video{display:block;width:100%;object-fit:contain;background:#080f1b}
 video:fullscreen{width:100%!important;height:100%!important;object-fit:contain!important;aspect-ratio:auto!important;object-position:center!important;border-radius:0!important;background:#000!important}
 .skip{position:fixed;top:-200px;left:10px;background:white;padding:15px;z-index:10}
 .skip:focus{top:14px}
-:focus-visible{outline:3px solid #408ee1;outline-offset:4px}
-.page,.nav-wrap{width:min(1184px,100% - var(--gutter)*2);margin-inline:auto}
-.nav-wrap{width:min(1280px,100% - var(--gutter)*2);height:74px;display:flex;align-items:center;justify-content:space-between;gap:32px}
-.wordmark{font-size:28px;font-weight:930;line-height:1;letter-spacing:-.022em;transform:skewX(-12deg);display:inline-block}
-.nav-wrap nav,.watch{display:flex;align-items:center}
-.nav-wrap nav{gap:clamp(20px,2.15vw,36px);font-size:17px;font-weight:530;letter-spacing:-.018em}
-.nav-wrap a:hover,.categories a:hover,footer a:hover{color:var(--accent)}
-.watch{font-weight:680;gap:8px;border-left:1px solid var(--line);padding:4px 0 4px clamp(20px,2.15vw,36px);color:var(--accent)}
-.watch svg{width:.92em}
-.nav-wrap .paper{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.nav-wrap .paper svg{width:.82em;height:.82em}
-.hero{position:relative;isolation:isolate;display:grid;place-items:center;text-align:center;color:white;background:#0a1629;min-height:clamp(558px,69svh,758px);padding:66px 24px 76px;overflow:hidden}
+:focus-visible{outline:3px solid #4783d6;outline-offset:4px}
+svg text{stroke:none}
+strong{font-weight:700;color:var(--title)}
+.container,.page,.reading,.comparison{margin-inline:auto;width:100%}
+.container{max-width:var(--width)}
+.page{max-width:960px}
+.reading{max-width:763.2px}
+.hero{isolation:isolate;position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;background:#0a1730;color:white}
 .backdrop,.backdrop img,.backdrop video,.backdrop::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .backdrop{z-index:-1}
 .backdrop video{opacity:0;background:transparent}
 .backdrop video.started{opacity:1}
-.backdrop::after{content:"";background:linear-gradient(180deg,rgba(6,16,31,.51),rgba(9,25,47,.56) 56%,rgba(3,14,32,.67)),linear-gradient(90deg,#09152b1f,#0c213959 47%,#0a172c0a)}
-.intro{max-width:1250px;width:100%;text-shadow:0 2px 18px #0004}
-h1 span{display:block;text-wrap:balance}
-h1 .wordmark{font-size:clamp(84px,8.35vw,136px);letter-spacing:-.022em;line-height:.97;margin:0 0 clamp(23px,2.15vw,36px);color:#f7fbff}
-.title-main{font-size:clamp(34px,3.7vw,62px);font-weight:735;letter-spacing:-.036em;line-height:1.14}
-.title-end{font-size:clamp(26px,2.63vw,43px);font-weight:525;letter-spacing:-.029em;line-height:1.24;margin-top:10px}
-.intro p{font-size:clamp(18px,1.49vw,24px);font-weight:410;line-height:1.55;letter-spacing:-.012em;color:#f1f6ff;margin:clamp(24px,2.25vw,35px) auto 0;text-wrap:balance}
-.actions{margin:30px auto 0;display:flex;align-items:stretch;justify-content:center;gap:13px;flex-wrap:wrap;font-size:clamp(16px,1.25vw,19px);font-weight:640;text-shadow:none;letter-spacing:-.012em}
-.actions a,#hero-toggle,.sync button{display:flex;align-items:center;justify-content:center;gap:10px;background:#ffffff0d;border:1px solid #ffffff94;border-radius:7px;padding:0 23px;min-height:55px;backdrop-filter:blur(9px);transition:background .16s,border-color .16s}
-.actions .primary{background:#e2efff;border-color:#e2efff;color:#0f2541}
-.primary svg{width:1em}
-.primary span{border-left:1px solid #142c5052;padding-left:12px;font-size:.88em;font-weight:560;color:#254563;margin-left:3px;line-height:1.15}
-.actions a:hover,#hero-toggle:hover{background:#ffffff30;border-color:white}
-.actions .primary:hover{background:white;color:var(--ink)}
-.resources{display:flex;gap:inherit;justify-content:center;align-items:stretch;white-space:nowrap}
-.code-status{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 17px;border-radius:7px;background:#08172f5c;border:1px solid #ffffff4a;backdrop-filter:blur(9px)}
-.code-status small{font-size:.83em;color:#e1e9f4;font-weight:490;border-left:1px solid #fff6;padding-left:10px;line-height:1.15}
-@media(max-width:1040px){.resources{flex-basis:100%}}
-#hero-toggle{position:absolute;bottom:19px;right:21px;min-height:38px;padding:0 14px;gap:7px;font-size:13px;background:#08182d66;border-color:#ffffff66;font-weight:520;border-radius:6px}
-#hero-toggle svg{width:15px}
-.authors,.abstract{border-bottom:1px solid var(--line)}
-.authors{text-align:center;padding:clamp(32px,3.2vw,48px) 0 clamp(23px,2.35vw,36px)}
-.names div{display:flex;justify-content:center;gap:9px clamp(12px,1.4vw,24px);flex-wrap:wrap;align-items:baseline}
-.names div+div{margin-top:12px}
-.names span{font-size:clamp(16px,1.54vw,23px);line-height:1.35;letter-spacing:-.024em;font-weight:680;white-space:nowrap}
-sup{font-size:.6em;line-height:0;vertical-align:.65em;color:#31567e;margin-left:2px;font-weight:640;letter-spacing:0}
-.partners{margin:24px auto 0;display:flex;justify-content:center;gap:clamp(18px,3.6vw,62px);align-items:center}
-.partners span{display:flex;align-items:flex-start;gap:5px}
-.partners img,.partners svg{display:block;height:clamp(50px,4.65vw,72px);width:auto;object-fit:contain}
-.partners span:first-child img{height:clamp(62px,6.3vw,98px)}
-.partners span:nth-child(4) img{height:clamp(49px,4.8vw,78px)}
-.partners svg{height:clamp(38px,3.75vw,58px);stroke:none}
-.partners sup{font-size:13px;line-height:1;margin:2px 0 0}
-.partners span:first-child sup{margin-top:14px}
-h2{font-size:clamp(32px,3.18vw,50px);letter-spacing:-.041em;line-height:1.15;font-weight:725;text-wrap:balance}
-.page p{font-size:clamp(18px,1.5vw,23px);line-height:1.55;color:var(--soft);letter-spacing:-.013em;margin-top:15px;font-weight:405;text-wrap:pretty}
-.overview,.method{padding-top:var(--space);scroll-margin-top:calc(0px - var(--space))}
-.film{position:relative;border-radius:11px;overflow:hidden;background:#0a1423;box-shadow:0 8px 30px #112d4514;margin-top:31px;isolation:isolate}
-.film video{aspect-ratio:16/9}
-.film.playing video{aspect-ratio:30/17}
+.backdrop::after{content:"";background:linear-gradient(180deg,rgba(5,14,32,.63),rgba(9,24,49,.53) 30%,rgba(10,23,46,.62) 74%,rgba(4,13,31,.78))}
+.hero-head .container,.resources,.resources a,.code-status,#hero-toggle,.hero-foot,.hero-foot a{display:flex;align-items:center}
+.hero-head .container{justify-content:flex-end;position:relative}
+.resources{font-size:1.25rem;align-items:stretch}
+.resources a{color:#fff;padding:8px 16px;gap:5px;text-shadow:0 1px 6px #02071485}
+.resources svg{height:24px;width:24px}
+.resources a:hover,.hero-foot a:hover{background:#070e2070;color:white;box-shadow:inset 0 -3px 0 #ee4752}
+.code-status{margin:8px 0 8px 16px;min-height:60px;gap:10px;background:#fff;color:var(--title);border-radius:4px;font-size:1.5rem;padding:0 20px}
+.code-status svg{color:var(--navy)}
+.code-status small{font-size:.64em;line-height:1.2;color:#a31f32}
+#hero-toggle{margin-right:auto;justify-content:center;border-radius:50%;width:40px;height:40px;color:#fff;background:#07162d4d;border:1px solid #ffffff61}
+#hero-toggle svg{width:17px;height:17px}
+#hero-toggle:hover{background:#061326ab}
+#hero-toggle span{position:absolute;clip-path:inset(50%);height:1px;width:1px;white-space:nowrap;overflow:hidden}
+.hero-body{display:flex;align-items:center;justify-content:center;padding:48px 24px;flex:1 0 auto;text-align:center}
+.hero-body .container{container-type:inline-size;text-shadow:0 2px 15px rgba(0,7,20,.29)}
+.title,.subtitle{font-family:"Google Sans",sans-serif;letter-spacing:normal}
+.title{font-size:min(12rem,17.5cqw);line-height:1.125;font-weight:600}
+.subtitle{font-weight:400;line-height:1.25;color:rgba(255,255,255,.92);font-size:min(4rem,5.21cqw);margin:4px auto 24px}
+.publication,.credits{font-style:italic;color:rgba(255,255,255,.93)}
+.publication{font-size:min(2rem,3.6cqw);line-height:1.5}
+.publication a:hover,.credits:hover{color:white}
+.credits{display:block;font-size:min(1.5rem,2.04cqw);line-height:1.5}
+.names div{display:flex;gap:0 .36em;flex-wrap:wrap;justify-content:center}
+.names span{white-space:nowrap}
+sup{font-weight:400;line-height:0;vertical-align:super;font-size:.61em;margin-left:.12em}
+.hero-foot{width:100%;font-size:clamp(1rem,1.48vw,1.25rem);align-items:stretch;line-height:1.5}
+.hero-foot a{padding:10px clamp(8px,1.3vw,20px);border:1px solid transparent;border-bottom:0;flex:1 1 auto;justify-content:center;text-align:center;color:#fffffff2;text-shadow:0 1px 4px #080f1b99}
+.section{padding:48px 24px}
+.section h2{font-size:3rem;line-height:1.125;font-weight:600;color:var(--title);text-align:center;margin-bottom:24px}
+.reading p{text-align:justify}
+p+p{margin-top:1em}
+.overview{padding-block:144px;font-size:1.25rem;line-height:1.25}
+.overview p+p{margin-top:48px}
+.film{position:relative;overflow:hidden;isolation:isolate;background:var(--navy)}
+#film{aspect-ratio:30/17}
+#film:not([controls]){width:100.603%;aspect-ratio:1168/656;object-fit:cover;object-position:left top}
 #start{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center}
 #start span{display:grid;place-items:center;height:auto;width:4.5%;min-width:26px;aspect-ratio:1;border-radius:50%;background:#f8fbff;color:#0a1e39;box-shadow:0 4px 30px #0006;transition:transform .2s}
 #start:hover span{transform:scale(1.055)}
@@ -105,167 +94,244 @@ h2{font-size:clamp(32px,3.18vw,50px);letter-spacing:-.041em;line-height:1.15;fon
 .chapters button{text-align:left;display:grid;gap:6px;font-size:clamp(13px,1.08vw,17px);letter-spacing:-.014em;font-weight:600;padding:12px 0 0;border-top:2px solid var(--line);flex:auto}
 .chapters button:hover,.chapters button[aria-current]{color:#105c9b;border-color:#2169a7}
 .chapters time{font-variant-numeric:tabular-nums;font-size:.9em;color:var(--accent);font-weight:550}
-.terrain{margin-top:var(--space);margin-bottom:var(--space)}
-.sync{display:flex;gap:12px;align-items:center;margin:26px 0 21px;flex-wrap:wrap}
-.sync button{background:#eef5fc;color:#174b7c;border-color:#d3e1ec;font-weight:660;min-height:44px;padding:0 16px;gap:7px}
-.sync button:hover{background:#ddeaf7;border-color:#a7c4e5}
-.sync button:first-child{min-width:133px}
-.sync button svg{height:17px;width:17px}
-.sync input{flex:1;height:26px;min-width:64px;margin:0 4px 0 16px;cursor:pointer}
-.sync output{font-size:15px;font-weight:520;color:var(--soft);font-variant-numeric:tabular-nums}
-.trials{display:grid;grid-template-columns:1.58fr repeat(3,minmax(0,1fr));gap:14px}
-.trials figure{border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;border-radius:8px;background:#fff;min-width:0}
+#start span{position:relative;top:-.7%;color:var(--red);background:white}
+.chapters{margin-top:16px;gap:10px}
+.chapters button{font-weight:400;letter-spacing:0;font-size:.875rem;gap:2px;padding-top:8px}
+.chapters time{font-size:.875rem;color:var(--accent)}
+.chapters button:hover,.chapters button[aria-current]{color:var(--title);border-color:var(--red)}
+.comparison{max-width:1200px;margin-top:32px}
+.sync{display:flex;align-items:center;gap:12px;margin:0 auto 22px;flex-wrap:wrap;max-width:960px}
+.sync button{display:flex;gap:8px;align-items:center;justify-content:center;padding:7px 14px;border-radius:4px;background:#fff;color:var(--title);border:1px solid #c8d0da;min-height:40px}
+.sync button:hover{border-color:var(--accent)}
+.sync button:first-child{min-width:122px;background:var(--navy);color:white;border-color:var(--navy)}
+.sync svg{width:16px;height:16px}
+.sync input{flex:1 1 120px;min-width:62px;accent-color:var(--red);height:25px;margin:0 4px 0 12px;cursor:pointer}
+.sync output{font-size:.9375rem;font-variant-numeric:tabular-nums}
+.trials{display:grid;grid-template-columns:1.55fr repeat(3,minmax(0,1fr));gap:16px 10px}
+.trials figure{display:flex;flex-direction:column;text-align:center;min-width:0}
 .trials figure:first-child{grid-row:span 2}
-.trials figcaption{padding:13px 14px;font-size:clamp(16px,1.28vw,21px);font-weight:640;letter-spacing:-.019em;line-height:1.25;border-bottom:1px solid #e5ebf1}
-.trials figure:first-child figcaption{background:#e9f2fd;color:#134e86}
+.trials figcaption{line-height:1.5;padding-block:0 8px;color:var(--title);font-weight:600}
 .trials video{aspect-ratio:420/402;min-height:0;background:linear-gradient(#f7f8fa 38%,#eceef2 63%);cursor:pointer}
-.trials figure:first-child video{height:0;flex:1;aspect-ratio:auto;object-fit:cover}
-.demos{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-bottom:var(--space);scroll-margin-top:-28px}
-.categories{position:sticky;top:0;z-index:2;display:flex;gap:clamp(20px,3.3vw,58px);justify-content:center;align-items:stretch;background:#f4f7faf5;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);min-height:66px}
-.categories a{font-size:clamp(16px,1.25vw,20px);display:flex;align-items:center;justify-content:center;letter-spacing:-.017em;font-weight:530;border-bottom:2px solid transparent;text-align:center;padding:3px}
-.categories a[aria-current]{border-color:var(--accent);color:var(--accent);font-weight:640}
-.demos section{margin-top:calc(var(--space)*.86);scroll-margin-top:65px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:33px 26px;margin-top:30px}
+.trials figure:first-child video{height:0;flex:1;aspect-ratio:auto;object-fit:contain}
+.dark{background:var(--navy);color:#f3f6fb;margin-top:48px;padding:48px 0 0}
+.dark .page{width:min(960px,100% - 48px);text-align:justify}
+.dark h2{color:#fff;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
 .grid figure{min-width:0}
-.grid video{border-radius:8px;aspect-ratio:30/17;overflow:hidden}
-.grid figcaption{margin-top:13px;font-size:clamp(18px,1.4vw,23px);font-weight:610;line-height:1.32;letter-spacing:-.021em}
-.method video{aspect-ratio:1080/608;outline:1px solid #dce3eb;outline-offset:-1px;background:#f8f9fb}
-.method .grid{row-gap:42px}
-h3{font-size:clamp(21px,1.7vw,27px);font-weight:680;letter-spacing:-.03em;margin-top:18px}
-.grid figcaption p{font-size:clamp(16px,1.25vw,20px);margin-top:7px}
-.abstract{margin-top:var(--space);border-top:1px solid var(--line);padding-block:var(--space);scroll-margin-top:calc(0px - var(--space))}
-footer .page{display:flex;justify-content:space-between;padding:36px 0 46px;align-items:center}
-footer .wordmark{font-size:22px}
-footer a:last-child{display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:590}
-footer a:last-child svg{transform:rotate(180deg)}
-@media(max-width:1000px){
-  :root{--gutter:4.4vw}
-  .nav-wrap{height:68px;gap:0}
-  .nav-wrap nav{font-size:16px}
-  .hero{min-height:550px}
-  .chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:17px 12px}
-  .grid{gap:25px 18px}
-  .trials{gap:9px}
-  .trials figcaption{padding:11px;font-size:15px}
-}
-@media(max-width:790px){
-  .watch{display:none}
-  .intro p{font-size:17px}
-  .actions a{min-height:49px;padding:0 17px}
-  .names div{display:contents}
-  .names{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 14px}
-  .partners{gap:18px}
-  .partners span{gap:1px}
-  .trials figcaption{font-size:14px;padding:9px 8px}
-  .trials{grid-template-columns:1.68fr repeat(3,minmax(0,1fr))}
-}
-@media(max-width:680px){
-  :root{--gutter:5.1vw;--space:44px;scroll-padding-top:18px}
-  .nav-wrap{height:60px;gap:10px}
-  .nav-wrap .wordmark{font-size:clamp(19px,4.8vw,24px)}
-  .nav-wrap nav{font-size:clamp(12px,3.3vw,16px);gap:clamp(10px,2.9vw,22px)}
-  .nav-wrap a[href="#abstract"]{display:none}
-  .hero{min-height:clamp(480px,66svh,630px);padding:48px var(--gutter) 73px}
-  .backdrop::after{background:linear-gradient(180deg,#08172c82,#0a1933a6 52%,#041025b8)}
-  h1 .wordmark{font-size:clamp(51px,14.9vw,85px);margin-bottom:24px}
-  .title-main{font-size:clamp(24px,6.6vw,37px);line-height:1.15;letter-spacing:-.032em}
-  .title-end{font-size:clamp(20px,5.3vw,29px);line-height:1.2;margin-top:10px}
-  .intro p{font-size:clamp(15px,3.87vw,18px);margin-top:24px;line-height:1.52}
-  .intro p br{display:none}
-  .actions{gap:9px;margin-top:25px;font-size:clamp(13px,3.4vw,16px)}
-  .actions a{min-height:46px;padding:0 14px;gap:6px;border-radius:6px}
-  .actions .terrain-link,.primary span{display:none}
-  .resources .paper{padding-inline:18px}
-  .code-status{border-radius:6px;padding:0 13px;gap:6px}
-  .code-status small{padding-left:7px;font-size:.88em}
-  #hero-toggle{font-size:12px;min-height:33px;bottom:13px;right:14px;padding:0 10px;gap:5px}
-  #hero-toggle svg{width:12px}
-  .authors{padding:27px 0 22px}
-  .names{gap:9px 12px}
-  .names span{font-size:clamp(14px,3.6vw,17px);font-weight:650}
-  .partners{gap:13px;flex-wrap:wrap;margin-top:18px}
-  .partners img,.partners svg{height:38px}
-  .partners span:first-child img{height:51px}
-  .partners span:nth-child(4) img{height:38px}
-  .partners span:last-child svg{height:30px}
-  .partners sup{font-size:10px}
-  .partners span:first-child sup{margin-top:8px}
-  h2{font-size:clamp(28px,7vw,34px)}
-  .page p{font-size:17px;line-height:1.52;margin-top:12px}
-  .film{margin-top:22px;border-radius:7px}
-  .chapters{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:14px}
-  .chapters button{display:flex;gap:6px;flex:auto;align-items:baseline;font-size:13px;border:none;padding:5px 0}
-  .chapters button[aria-current]{text-decoration:underline;text-underline-offset:4px}
-  .sync{gap:8px;margin:19px 0 13px}
-  .sync button{min-height:37px;padding:0 10px;font-size:14px;gap:5px}
-  .sync button:first-child{min-width:109px}
-  .sync output{margin-left:auto;font-size:13px}
-  .sync input{order:1;flex-basis:100%;margin:0;height:22px}
-  .trials{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .trials figure:first-child{grid-column:1/-1;grid-row:auto}
-  .trials figure:first-child video{height:min(56vw,265px);flex:none;object-fit:contain}
-  .trials figcaption{padding:8px 10px;font-size:14px}
-  .demos{scroll-margin-top:-18px}
-  .categories{padding:0 8px;gap:clamp(8px,2.3vw,14px);min-height:52px}
-  .categories a{font-size:clamp(12px,3.25vw,15px);letter-spacing:-.024em}
-  .demos section{scroll-margin-top:53px}
-  .grid{grid-template-columns:1fr;margin-top:21px;gap:24px}
-  .grid figcaption{margin-top:10px;font-size:17px}
-  .method .grid{row-gap:28px}
-  .method h3{margin-top:14px}
-  footer .page{padding:27px 0 30px;font-size:14px}
-}
-@media(max-width:370px){
-  .nav-wrap{width:calc(100% - 24px)}
-  .actions a{padding:0 10px}
-  .actions a:last-of-type svg,.actions a:nth-child(2) svg{display:none}
-  .nav-wrap nav{font-size:12px;gap:9px}
-  .nav-wrap .paper svg{display:none}
-  .actions .resources .paper{padding-inline:13px}
-  .actions .resources .paper svg{display:block}
-  .partners{gap:11px}
-  .partners img,.partners span:nth-child(4) img{height:35px}
-  .partners span:first-child img{height:44px}
-}
-@media(prefers-reduced-motion:reduce){
-  :root{scroll-behavior:auto}
-  *{transition:none!important}
-}
-@media(max-width:680px){
- .names{display:grid;grid-template-columns:1fr 1fr;max-width:385px;margin:auto;gap:9px 8px}
- .names span{font-size:clamp(14px,3.9vw,17px)}
- .partners{display:grid;grid-template-columns:repeat(6,1fr);gap:1px 3px;max-width:375px;align-items:center;justify-items:center;margin:16px auto 0}
- .partners span{grid-column:span 2}
- .partners span:first-child{grid-column:span 3}
- .partners span:nth-child(2){grid-column:span 1}
- .partners span:nth-child(4){justify-self:end;grid-column:1/4}
- .partners span:nth-child(5){justify-self:center;grid-column:4/6}
-}
-#start span{position:relative;top:-.7%}
-@media(max-width:680px){
-  #start span{position:absolute;top:auto;bottom:6%;right:4%;width:10%}
-  .chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 11px}
-  .chapters button{font-size:clamp(12px,3.2vw,15px)}
-}
-#film:not([controls]){width:100.603%;aspect-ratio:1168/656;object-fit:cover;object-position:left top}
-.partners span{align-items:center}
-.partners sup{align-self:flex-start}
+.grid video{aspect-ratio:30/17}
+.grid figcaption{margin-top:8px;text-align:center;color:var(--title)}
+.wide{gap:0;background:var(--navy);margin-top:48px}
+.wide figcaption{color:#f5f8fc;margin:0;padding:12px 16px 18px}
+#stairs{padding-top:96px}
+.method h2,.authors h2{font-size:2rem}
+.examples figure{margin-top:32px}
+.examples figcaption{margin-top:12px;text-align:justify}
+.examples video{aspect-ratio:1080/608;background:#f7f8fa}
+.authors .names{font:400 1.25rem/1.65 "Google Sans",sans-serif;text-align:center;color:var(--title)}
+.authors sup{color:var(--accent)}
+.partners{margin:28px auto 0;display:flex;justify-content:center;gap:clamp(18px,3vw,44px);align-items:center}
+.partners span{display:flex;align-items:center;gap:4px}
+.partners img{display:block;height:clamp(48px,4.5vw,66px);width:auto;object-fit:contain}
+.partners span:first-child img{height:clamp(58px,6vw,91px)}
+.partners sup{font-size:13px;line-height:1;align-self:flex-start;margin:1px 0 0}
+.partners span:first-child sup{margin-top:14px}
 .partners .company{display:block;flex:none;background-image:url("shadow-cover.png?v=opensomething");background-repeat:no-repeat;filter:grayscale(1) contrast(1.75) invert(1)}
 .company.seer{width:clamp(127px,13.7vw,201px);aspect-ratio:307/46;background-size:380.456% auto;background-position:12.19512% 90.86538%}
 .company.open{width:clamp(105px,11.2vw,166px);aspect-ratio:250/69;background-size:467.2% auto;background-position:47.93028% 92.51248%}
-@media(max-width:790px){.partners{gap:15px}}
-@media(max-width:680px){
-  .partners{display:flex;flex-wrap:wrap;gap:12px 18px;max-width:360px}
-  .company.seer{width:clamp(113px,34vw,147px)}
-  .company.open{width:clamp(94px,29vw,123px)}
+.abstract h2{font-size:1.5rem}
+.footer{padding:48px 24px 96px;color:#4a4a4a;background:#fafafa;font-size:1rem;line-height:1.5}
+.attribution{margin-inline:auto;width:calc(66.66667% - 8px)}
+.footer a{color:#3273dc}
+.footer a:hover{text-decoration:underline;color:#254c7c}
+@media(max-width:1407px){:root{--width:1152px}}
+@media(max-width:1215px){:root{--width:960px}}
+@media(max-width:1023px){
+  :root{--width:100%}
+  .hero-head{padding-inline:24px}
+  .overview{padding-block:48px}
+  .reading{max-width:calc(80% - 4.8px)}
+  .hero-foot a{padding-inline:9px}
+  .chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px}
+  .grid{gap:22px 16px}
+  .wide{gap:0}
+  .partners{gap:18px}
 }
-@media(min-width:681px) and (max-width:790px){
-  .names{display:block}
-  .names div{display:flex;column-gap:10px}
-  .names span{font-size:clamp(14px,2vw,16px)}
+@media(min-width:769px) and (max-width:920px){
+  .hero-foot{font-size:.95rem}
+  .credits{font-size:2.1cqw}
+  .authors .names{font-size:1.05rem}
 }
+@media(max-width:768px){
+  .hero{justify-content:center;align-items:center;text-align:center;padding:48px 24px}
+  .hero-foot{display:none}
+  .hero-body{display:block;flex:none;width:100%;padding:0}
+  .hero-head{order:2;padding:0;margin-top:14px}
+  .hero-head .container{position:static;display:block}
+  .resources{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:10px 5px;font-size:1rem;max-width:535px}
+  .resources a,.code-status{border-radius:1000px;display:inline-flex;justify-content:center;align-items:center;margin:0;padding:0 15px;min-height:40px;gap:5px;background:#0b162bf2;font-size:1rem;color:white}
+  .resources a:hover{background:#192b47;box-shadow:none}
+  .resources svg{width:20px;height:20px}
+  .code-status svg{color:white}
+  .code-status small{color:#f1f3fa;font-size:.8125rem;margin-left:3px}
+  #hero-toggle{position:absolute;bottom:16px;left:16px;width:36px;height:36px}
+  .title{font-size:3rem}
+  .subtitle{font-size:1.5rem;text-wrap:balance}
+  .subtitle br{display:none}
+  .publication{font-size:1.5rem}
+  .credits{font-size:1rem;max-width:550px;margin:10px auto 0}
+  .names div{display:contents}
+  .names{display:flex;justify-content:center;gap:4px 9px;flex-wrap:wrap}
+  .reading,.attribution{max-width:none;width:100%}
+  .overview{font-size:1rem;line-height:1.5}
+  .overview p+p{margin-top:24px}
+  .section h2{font-size:1.5rem}
+  .method h2,.authors h2,.abstract h2{font-size:1.25rem}
+  #start span{position:absolute;top:auto;bottom:6%;right:4%;width:10%}
+  .chapters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+  .chapters button,.chapters time{font-size:.8125rem}
+  .chapters button{display:flex;align-items:baseline;gap:7px;border:0;padding-top:0;text-align:left}
+  .chapters button[aria-current]{text-decoration:underline;text-underline-offset:4px}
+  .trials{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}
+  .trials figure:first-child{grid-column:1/-1;grid-row:auto}
+  .trials figure:first-child video{height:min(55vw,260px);flex:none}
+  .trials figcaption{font-size:.875rem;padding-bottom:4px}
+  .sync{gap:7px;margin-bottom:14px}
+  .sync button{font-size:.875rem;padding-inline:10px;min-height:38px;gap:6px}
+  .sync button:first-child{min-width:104px}
+  .sync input{flex-basis:100%;order:2;margin:0}
+  .sync output{margin-left:auto;font-size:.8125rem}
+  .grid{grid-template-columns:1fr;gap:26px;margin-top:24px}
+  .wide{gap:0;margin-top:36px}
+  .dark{margin-top:0}
+  #stairs{padding-top:48px}
+  .authors .names{font-size:1rem}
+  .partners{flex-wrap:wrap;gap:12px 18px;max-width:365px}
+  .partners img{height:38px}
+  .partners span:first-child img{height:50px}
+  .partners sup{font-size:10px}
+  .partners span:first-child sup{margin-top:8px}
+  .company.seer{width:clamp(111px,34vw,144px)}
+  .company.open{width:clamp(94px,29vw,122px)}
+}
+@media(max-width:535px){
+  .names{display:grid;grid-template-columns:1fr 1fr;max-width:395px;margin-inline:auto;gap:5px 4px}
+  .credits,.authors .names{font-size:clamp(13px,4vw,16px)}
+}
+@media(max-width:385px){
+  .resources a{padding-inline:10px;font-size:.9375rem;gap:4px}
+  .hero{padding-inline:16px}
+  .chapters button,.chapters time{font-size:.75rem}
+  .sync{gap:4px}
+  .sync button{min-width:0;padding-inline:7px}
+  .sync button:first-child{min-width:93px}
+  .sync output{font-size:.75rem}
+  .partners{gap:10px}
+}
+@media(max-height:570px) and (orientation:landscape){
+  .hero{padding-block:18px}
+  .title{font-size:3rem}
+  .subtitle{font-size:1.5rem;line-height:1.2;margin-bottom:12px}
+  .credits{font-size:.9rem}
+  .publication{font-size:1.2rem}
+  .hero-body{padding-block:20px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 
-/* Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+/* Copyright 2025 The Google Sans Project Authors (https://github.com/googlefonts/googlesans)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -357,73 +423,61 @@ COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
 INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.
- */
+OTHER DEALINGS IN THE FONT SOFTWARE. */
   </style>
 </head>
 <body id="top">
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4a1.45 1.45 0 0 1 2.2-1.23l13.1 8a1.45 1.45 0 0 1 0 2.46l-13.1 8A1.45 1.45 0 0 1 5 20Z"/></symbol>
   <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
-  <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
   <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9.2 9.2 0 1 1 1.7 7"/></symbol>
-  <symbol id="document" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
-  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><g stroke="none"><path fill="#f4f4f4" d="M4 1h11l6 6v16H4z"/><path fill="#b6b8bb" d="M15 1v6h6z"/><rect x="1" y="10" width="19" height="10" rx="1.4" fill="#df453d"/><text fill="white" font-size="7" font-weight="700" font-family="Arial,sans-serif" x="3.3" y="17.4">PDF</text></g></symbol>
+  <symbol id="archive" viewBox="0 0 24 24"><path stroke="#b9bec4" stroke-width="2.3" d="M5 4.5 18.8 21M18 3.5l-6.3 7.4M9 14 3.6 20"/><path stroke="#da4338" stroke-width="2.7" d="M6 1.5 19 16.8"/></symbol>
+  <symbol id="film-icon" viewBox="0 0 24 24"><rect x="1" y="4.6" width="22" height="14.8" rx="4" fill="#f32e20" stroke="none"/><path fill="#fff" stroke="none" d="m10 8.4 6.4 3.6-6.4 3.6z"/></symbol>
   <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
 </svg>
-<a class="skip" href="#overview">Skip to full video</a>
-<header>
-  <div class="nav-wrap">
-    <a href="#top" class="wordmark" aria-label="SHADOW home">SHADOW</a>
-    <nav aria-label="Project">
-      <a href="#overview">Overview</a><a href="#abstract">Abstract</a><a href="#demos">Demos</a><a href="#method">Method</a>
-      <a class="paper" href="https://arxiv.org/abs/2612.18505" target="_blank" rel="noopener noreferrer" aria-label="Paper on arXiv (opens in a new tab)">Paper<svg aria-hidden="true"><use href="#external"/></svg></a>
-      <a href="#video" class="watch" data-watch><svg><use href="#play"/></svg>Full video</a>
-    </nav>
-  </div>
-</header>
+<a class="skip" href="#video">Skip to the full video</a>
 <main>
   <section class="hero" aria-labelledby="title">
     <div class="backdrop" aria-hidden="true">
-      <picture><source media="(max-width: 680px)" srcset="media/reel-portrait.webp"><img src="media/reel.webp" fetchpriority="high" alt=""></picture>
-      <video muted playsinline loop preload="none" id="backdrop" tabindex="-1"><source media="(max-width: 680px)" src="media/reel-portrait.mp4" type="video/mp4"><source src="media/reel.mp4" type="video/mp4"></video>
+      <picture><source media="(max-width: 768px)" srcset="media/reel-portrait.webp"><img src="media/reel.webp" fetchpriority="high" alt=""></picture>
+      <video muted playsinline loop preload="none" id="backdrop" tabindex="-1"><source media="(max-width: 768px)" src="media/reel-portrait.mp4" type="video/mp4"><source src="media/reel.mp4" type="video/mp4"></video>
     </div>
-    <div class="intro">
-      <h1 id="title"><span class="wordmark">SHADOW</span>
-        <span class="title-main">Steering Generalist Humanoid Control</span>
-        <span class="title-end">through Terrain and Contact Gradients</span>
-      </h1>
-      <p>A single policy adapts human motion to uneven ground,<br> recovers from pushes and follows a live operator.</p>
-      <div class="actions">
-        <a class="primary" href="#video" data-watch><svg><use href="#play"/></svg>Watch overview<span>2:33</span></a>
-        <a href="#demos">Explore demos<svg><use href="#down"/></svg></a>
-        <a class="terrain-link" href="#terrains">Compare terrains</a>
-        <div class="resources">
-          <a class="paper" href="https://arxiv.org/abs/2612.18505" target="_blank" rel="noopener noreferrer" aria-label="Paper on arXiv (opens in a new tab)"><svg aria-hidden="true"><use href="#document"/></svg>Paper</a>
-          <span class="code-status"><svg aria-hidden="true"><use href="#code"/></svg>Code <small>Coming soon</small></span>
-        </div>
+    <div class="hero-head">
+      <div class="container">
+        <button id="hero-toggle" hidden><svg aria-hidden="true"><use href="#play"/></svg><span>Play background</span></button>
+        <nav class="resources" aria-label="Project resources">
+          <a class="paper" href="https://arxiv.org/abs/2612.18505" target="_blank" rel="noopener noreferrer" aria-label="Paper on arXiv"><svg aria-hidden="true"><use href="#doc"/></svg>Paper</a>
+          <a class="arxiv" href="https://arxiv.org/pdf/2612.18505" target="_blank" rel="noopener noreferrer" title="Read the arXiv PDF" aria-label="arXiv PDF"><svg aria-hidden="true"><use href="#archive"/></svg>arXiv</a>
+          <a href="#video" data-watch><svg aria-hidden="true"><use href="#film-icon"/></svg>Video</a>
+          <span class="code-status"><svg aria-hidden="true"><use href="#code"/></svg><span>Code</span> <small>Coming soon</small></span>
+        </nav>
       </div>
     </div>
-    <button id="hero-toggle" hidden><svg><use href="#play"/></svg><span>Play background</span></button>
-  </section>
-  <section class="authors page" aria-label="Authors and affiliations">
-    <div class="names">
-        <div><span>Haitong He<sup>1,2,4,5</sup>,</span> <span>Hairuo Wei<sup>1,2,4,5</sup>,</span> <span>Zikang Zhu<sup>1,3,4,5</sup>,</span> <span>Xinrong Yang<sup>1,2</sup>,</span> <span>Yuxuan Nai<sup>1,4,5</sup>,</span></div>
+    <div class="hero-body">
+      <div class="container">
+        <h1 class="title" id="title">SHADOW</h1>
+        <p class="subtitle">Steering Generalist Humanoid Control <br>through Terrain and Contact Gradients</p>
+        <p class="publication"><a href="https://arxiv.org/abs/2612.18505" target="_blank" rel="noopener noreferrer">arXiv:2612.18505</a></p>
+        <a class="credits" href="#team" aria-label="See the authors and affiliations"><div class="names"><div><span>Haitong He<sup>1,2,4,5</sup>,</span> <span>Hairuo Wei<sup>1,2,4,5</sup>,</span> <span>Zikang Zhu<sup>1,3,4,5</sup>,</span> <span>Xinrong Yang<sup>1,2</sup>,</span> <span>Yuxuan Nai<sup>1,4,5</sup>,</span></div>
         <div><span>Yangsheng Ye<sup>4,5</sup>,</span> <span>Qun Wang<sup>4</sup>,</span> <span>Kecheng Qin<sup>1,2</sup>,</span> <span>Zike Yan<sup>1,2</sup>,</span> <span>Zhongyu Li<sup>1,2</sup></span></div>
+      </div></a>
       </div>
-      <div class="partners" aria-label="Affiliations on the project cover">
-        <span><sup>1</sup><img src="media/hkeai.webp" alt="Hong Kong Embodied AI Lab"></span>
-        <span><sup>2</sup><img src="media/cuhk.webp" alt="The Chinese University of Hong Kong"></span>
-        <span><sup>3</sup><img src="media/whu.webp" alt="Wuhan University"></span>
-        <span><sup>4</sup><i class="company seer" role="img" aria-label="SEER Robotics"></i></span>
-        <span><sup>5</sup><i class="company open" role="img" aria-label="开物创新 · Open Something"></i></span>
-      </div>
-
+    </div>
+    <nav class="hero-foot" aria-label="Project sections">
+      <a href="#terrains">Any Motion, Any Terrain</a><a href="#demos">Motion Tracking</a><a href="#stairs">Stairs and Recovery</a><a href="#teleoperation">Whole-body Teleoperation</a><a href="#method">How SHADOW Works</a>
+    </nav>
   </section>
-  <section class="page overview" id="overview" aria-labelledby="overview-title">
-    <h2 id="overview-title">Project overview</h2>
-    <p>How does a humanoid follow a motion recorded on flat ground when the next step is a stair? Watch SHADOW adjust its footing on a Unitree G1 using depth from the robot’s onboard camera.</p>
-    <div id="video" class="film">
+  <section class="section overview" id="overview" aria-label="Project overview">
+    <div class="reading">
+      <p>Most human motion recordings are made on flat ground. How can a humanoid follow the same dance on a staircase, where a small change in foot placement can leave half a foot hanging over the edge?</p>
+      <p><strong>SHADOW</strong> uses onboard depth to adapt each step to the terrain. A single controller lets a Unitree G1 climb stairs, perform flips, recover from a push and follow a human operator in real time.</p>
+    </div>
+  </section>
+  <section class="section film-section" id="video" aria-labelledby="film-heading">
+    <div class="page">
+      <h2 id="film-heading">Technical Summary Video</h2>
+    <div class="film">
       <video id="film" controls controlslist="nodownload" preload="none" playsinline poster="shadow-cover.png?v=opensomething" src="final_shadow.mp4" aria-label="Full SHADOW project video, 2 minutes 33 seconds"></video>
       <button id="start" hidden aria-label="Play the full project video"><span><svg><use href="#play"/></svg></span></button>
     </div>
@@ -436,10 +490,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <button data-start="78.04"><time>1:18</time>Foot placement</button>
       <button data-start="93.6"><time>1:33</time>Teleoperation</button>
     </div>
+    </div>
   </section>
-  <section class="page terrain" id="terrains" aria-labelledby="terrain-title">
-    <h2 id="terrain-title">One motion, six terrains</h2>
-    <p>Compare a flat-ground dance reference with six simulated trials. Watch how the robot changes where it plants each foot while keeping time with the same reference.</p>
+  <section class="section terrain" id="terrains" aria-labelledby="terrain-heading">
+    <div class="reading">
+      <h2 id="terrain-heading">Any Motion, Any Terrain</h2>
+      <p>The flat-ground reference sets the rhythm of the dance. Compare the six simulated trials at the same instant. Where does the robot shorten a step or lift a foot higher to clear an obstacle?</p>
+    </div>
+    <div class="comparison">
     <div class="sync" role="group" aria-label="Synchronized playback" hidden>
       <button id="together"><svg><use href="#play"/></svg><span>Play all</span></button>
       <button id="restart"><svg><use href="#i-restart"/></svg>Restart</button>
@@ -455,34 +513,39 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <figure><figcaption>Box obstacles</figcaption><video muted playsinline preload="none" src="media/boxes.mp4" poster="media/boxes.webp" aria-label="Box obstacles"></video></figure>
 <figure><figcaption>Rough ground</figcaption><video muted playsinline preload="none" src="media/rough.mp4" poster="media/rough.webp" aria-label="Rough ground"></video></figure>
     </div>
+    </div>
   </section>
-  <div class="demos" id="demos">
-    <nav aria-label="Real-world demos" class="categories">
-      <a href="#tracking">Motion tracking</a><a href="#stairs">Stairs &amp; recovery</a><a href="#teleoperation">Teleoperation</a>
-    </nav>
-    <section class="page" id="tracking">
-      <h2>Motion tracking</h2>
-      <p>The inset shows the reference motion. Compare the timing of each takeoff and landing as the robot moves between platforms or onto grass.</p>
-      <div class="grid">
+  <div id="demos">
+    <section class="section dark" id="tracking" aria-labelledby="tracking-title">
+      <div class="page">
+        <h2 id="tracking-title">Motion Tracking</h2>
+        <p>Watch the takeoff and landing in each real-world trial. The inset shows the reference motion, so you can compare the timing of the robot’s feet and hands on a platform, a hard floor and soft grass.</p>
+      </div>
+      <div class="grid wide">
 <figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/tumble.mp4" poster="media/tumble.webp" aria-label="Walk to side flip"></video><figcaption>Walk to side flip</figcaption></figure>
 <figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/roll.mp4" poster="media/roll.webp" aria-label="Forward roll off a platform"></video><figcaption>Forward roll off a platform</figcaption></figure>
 <figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/cartwheel.mp4" poster="media/cartwheel.webp" aria-label="Cartwheel on soft grass"></video><figcaption>Cartwheel on soft grass</figcaption></figure>
 <figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/platform.mp4" poster="media/platform.webp" aria-label="Side flip off a platform"></video><figcaption>Side flip off a platform</figcaption></figure>
       </div>
     </section>
-    <section class="page" id="stairs">
-      <h2>Stairs and recovery</h2>
-      <div class="grid">
+    <section class="section" id="stairs">
+      <div class="reading">
+        <h2>Stairs and Recovery</h2>
+        <p>Look at the sole as the foot lands on each step. The close-up shows how the foot fits on the tread, and the wider view follows the climb. The last two clips show a side flip on a landing and the robot regaining its balance after two kicks.</p>
+      </div>
+      <div class="grid page">
 <figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/feet.mp4" poster="media/feet.webp" aria-label="Foot placement on the stairs"></video><figcaption>Foot placement on the stairs</figcaption></figure>
 <figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/steps.mp4" poster="media/steps.webp" aria-label="Climbing a long staircase"></video><figcaption>Climbing a long staircase</figcaption></figure>
 <figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/flip.mp4" poster="media/flip.webp" aria-label="Side flip on the landing"></video><figcaption>Side flip on the landing</figcaption></figure>
 <figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/balance.mp4" poster="media/balance.webp" aria-label="Recovery from repeated kicks"></video><figcaption>Recovery from repeated kicks</figcaption></figure>
       </div>
     </section>
-    <section class="page" id="teleoperation">
-      <h2>Whole-body teleoperation</h2>
-      <p>A human operator supplies the motion in real time. Watch the robot balance on one leg and adjust as the load in its arms changes.</p>
-      <div class="grid">
+    <section class="section" id="teleoperation">
+      <div class="reading">
+        <h2>Whole-body Teleoperation</h2>
+        <p>Here the motion comes from a human operator. Watch the robot balance on one leg, lift a bin and adjust its stance when a second person adds weight to the bin.</p>
+      </div>
+      <div class="grid page">
 <figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/kick.mp4" poster="media/kick.webp" aria-label="Backpedaling and a side kick"></video><figcaption>Backpedaling and a side kick</figcaption></figure>
 <figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/carry.mp4" poster="media/carry.webp" aria-label="Lifting and carrying a bin"></video><figcaption>Lifting and carrying a bin</figcaption></figure>
 <figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/perturb.mp4" poster="media/perturb.webp" aria-label="Keeping hold through a pull and a kick"></video><figcaption>Keeping hold through a pull and a kick</figcaption></figure>
@@ -490,23 +553,52 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
     </section>
   </div>
-  <section class="page method" id="method" aria-labelledby="method-title">
-    <h2 id="method-title">How SHADOW learns to step</h2>
-    <p>During training, a differentiable world model predicts how the robot will move and make contact with the terrain. These four clips show how the controller learns from a landing or a fall.</p>
-    <div class="grid">
-<figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/contact.mp4" poster="media/contact.webp" aria-label="Terrain and contact prediction"></video><figcaption><h3>Terrain and contact prediction</h3><p>The world model predicts contact at nine body sites. The two feet illustrate how it estimates when each foot bears weight.</p></figcaption></figure>
-<figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/link.mp4" poster="media/link.webp" aria-label="Link gradient"></video><figcaption><h3>Link gradient</h3><p>Forward kinematics connects predicted joint motion to the terrain. Contact feedback can then reach the earlier actions that shaped a landing.</p></figcaption></figure>
-<figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/foothold.mp4" poster="media/foothold.webp" aria-label="Planar foothold gradient"></video><figcaption><h3>Planar foothold gradient</h3><p>When part of a planted foot hangs over an edge, the gradient shifts the foot toward the tread for fuller support.</p></figcaption></figure>
-<figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/recovery.mp4" poster="media/recovery.webp" aria-label="Guided fall recovery"></video><figcaption><h3>Guided fall recovery</h3><p>The reference motion continues after a push. The robot gets back up and catches up with the reference.</p></figcaption></figure>
+  <section class="section method" id="method">
+    <div class="reading">
+      <h2>How SHADOW Works</h2>
+      <p>During training, a differentiable world model predicts how an action will change the robot’s pose and its contacts with the terrain. How can the controller use a poor landing to improve an earlier step?</p>
+      <div class="examples">
+<figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/contact.mp4" poster="media/contact.webp" aria-label="Terrain and contact prediction"></video><figcaption><strong>Terrain and contact prediction.</strong> The world model predicts contact at nine body sites. The two feet illustrate how it estimates when each foot bears weight.</figcaption></figure>
+<figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/link.mp4" poster="media/link.webp" aria-label="Link gradient"></video><figcaption><strong>Link gradient.</strong> Forward kinematics connects predicted joint motion to the terrain. Contact feedback can then reach the earlier actions that shaped a landing.</figcaption></figure>
+<figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/foothold.mp4" poster="media/foothold.webp" aria-label="Planar foothold gradient"></video><figcaption><strong>Planar foothold gradient.</strong> When part of a planted foot hangs over an edge, the gradient shifts the foot toward the tread for fuller support.</figcaption></figure>
+<figure><video controls controlslist="nodownload" loop class="clip" muted playsinline preload="none" src="media/recovery.mp4" poster="media/recovery.webp" aria-label="Guided fall recovery"></video><figcaption><strong>Guided fall recovery.</strong> The reference motion continues after a push. The robot gets back up and catches up with the reference.</figcaption></figure>
+      </div>
     </div>
   </section>
-  <section class="page abstract" id="abstract">
-    <h2>Abstract</h2>
-    <p>Most human motion recordings show people moving on flat ground. To follow the same motion on stairs or uneven surfaces, a humanoid must change where and when its feet land. We train SHADOW with 44 flat-ground reference clips and sample the terrain independently of each motion.</p>
-    <p>A planar foothold gradient guides the foot away from stair edges. A link gradient carries feedback from predicted contacts to earlier actions. Training continues after falls so the controller can learn to stand up and resume tracking. On a physical Unitree G1, the same controller uses onboard depth to walk, roll, flip and follow a human operator.</p>
+  <section class="section authors" id="team">
+    <div class="page">
+      <h2>Our Team</h2>
+      <div class="names">
+        <div><span>Haitong He<sup>1,2,4,5</sup>,</span> <span>Hairuo Wei<sup>1,2,4,5</sup>,</span> <span>Zikang Zhu<sup>1,3,4,5</sup>,</span> <span>Xinrong Yang<sup>1,2</sup>,</span> <span>Yuxuan Nai<sup>1,4,5</sup>,</span></div>
+        <div><span>Yangsheng Ye<sup>4,5</sup>,</span> <span>Qun Wang<sup>4</sup>,</span> <span>Kecheng Qin<sup>1,2</sup>,</span> <span>Zike Yan<sup>1,2</sup>,</span> <span>Zhongyu Li<sup>1,2</sup></span></div>
+      </div>
+      <div class="partners" aria-label="Affiliations on the project cover">
+        <span><sup>1</sup><img src="media/hkeai.webp" alt="Hong Kong Embodied AI Lab"></span>
+        <span><sup>2</sup><img src="media/cuhk.webp" alt="The Chinese University of Hong Kong"></span>
+        <span><sup>3</sup><img src="media/whu.webp" alt="Wuhan University"></span>
+        <span><sup>4</sup><i class="company seer" role="img" aria-label="SEER Robotics"></i></span>
+        <span><sup>5</sup><i class="company open" role="img" aria-label="开物创新 · Open Something"></i></span>
+      </div>
+
+    </div>
+  </section>
+  <section class="section abstract" id="abstract">
+    <div class="reading">
+      <h2>Abstract</h2>
+      <p>Most human motion recordings show people moving on flat ground. To follow the same motion on stairs or uneven surfaces, a humanoid must change where and when its feet land. We train SHADOW with 44 flat-ground reference clips and sample the terrain independently of each motion.</p>
+      <p>A planar foothold gradient guides the foot away from stair edges. A link gradient carries feedback from predicted contacts to earlier actions. Training continues after falls so the controller can learn to stand up and resume tracking. On a physical Unitree G1, the same controller uses onboard depth to walk, roll, flip and follow a human operator.</p>
+    </div>
   </section>
 </main>
-<footer><div class="page"><a class="wordmark" href="#top">SHADOW</a><a href="#top">Back to top <svg><use href="#down"/></svg></a></div></footer>
+<footer class="footer">
+  <div class="container">
+    <div class="attribution">
+      <p>Website template modified from <a href="https://nerfies.github.io/">NeRFies</a> and <a href="https://huy-ha.github.io/scalingup/">Scaling Up Distilling Down</a>.</p>
+      <p>This website is licensed under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+      <p>This means you are free to borrow and modify the <a href="https://github.com/nerfies/nerfies.github.io">source code</a> of this website as long as you link back to the <a href="https://nerfies.github.io/">NeRFies</a> page in the footer. Please remember to remove the analytics code included in the header of the website which you do not want on your website.</p>
+    </div>
+  </div>
+</footer>
 <script>
 (() => {
   'use strict'
@@ -668,17 +760,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (inView && resume) clip.play().catch(() => {})
     })
   }
-  const links = all('.categories a')
-  const groups = links.map(a => one(a.hash))
-  function markSection(){
-    const active = groups.reduce((k,g,i) => g.getBoundingClientRect().top < window.innerHeight * .33 ? i : k, 0)
-    links.forEach((a,i) => {
-      if (i === active) a.setAttribute('aria-current','location')
-      else a.removeAttribute('aria-current')
-    })
-  }
-  markSection()
-  addEventListener('scroll', markSection, {passive:true})
 })()
 
 </script>
